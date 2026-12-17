@@ -78,11 +78,61 @@ dialog h2{margin:0 0 12px;font-size:24px}.row{display:flex;justify-content:space
 @media(min-width:800px){.w{max-width:1200px;padding:0 32px}.tools{max-width:560px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}h3{font-size:18px}footer dl{grid-template-columns:repeat(4,1fr)}}@media(min-width:1100px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 [hidden]{display:none!important}#who input{display:block;width:100%;font:inherit;padding:11px 12px;margin-bottom:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 select{width:100%;font:inherit;font-size:12px;padding:8px 4px;margin-bottom:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-</style></head><body>
+
+.hero{position:relative}.hero h1{padding-top:44px}
+#mode{position:absolute;top:14px;right:14px;z-index:5;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#cart{width:min(460px,100vw);max-height:88dvh;padding:0 22px 16px;border-radius:26px;border:1px solid var(--line);color:var(--ink);box-shadow:0 30px 80px -20px #0d1b3666;overscroll-behavior:contain}
+#cart::backdrop{background:#0d1b3673;backdrop-filter:blur(8px)}
+@media(max-width:600px){#cart{margin:auto 0 0;max-width:100%;border-radius:26px 26px 0 0;border-width:1px 0 0}}
+#cart h2{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -22px;padding:22px 22px 14px;font-size:26px;letter-spacing:-.02em;border-bottom:1px solid var(--line)}
+#items:not(:has(.row)){text-align:center;color:var(--mute);padding:42px 0}
+#cart .row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:14px 0}
+.row img,.row i{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--bg)}
+.row span{font-weight:600;line-height:1.35}.row small{display:block;margin-top:4px;font-size:15px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+#cart .row button{font-size:13px;color:var(--mute);min-height:40px}
+#total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 18px;border-radius:16px;background:var(--bg);font-size:14px;color:var(--mute)}
+#total:empty{display:none}#total b{font-size:24px;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#cart #who input{padding:14px;border-radius:12px;background:var(--card);font-size:16px}
+#cart #who input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px #1649c922}
+#cart .btn,.bar .btn{background:linear-gradient(135deg,#1c48ad,#0a1535);color:#fff;border-radius:14px;box-shadow:0 10px 24px -10px #1649c9aa}
+#cart .btn{margin-top:14px}#cart #close{color:var(--mute);min-height:40px}
+.grid article{border-radius:0;box-shadow:0 1px 2px #0d1b360a,0 14px 32px -18px #0d1b3640}
+.grid .price{padding:14px 14px 0;font-size:clamp(20px,5.4vw,24px);font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--ink);background:none}
+.grid .body{padding:8px 14px 14px;gap:0}
+.grid h3{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.grid .cond{margin:5px 0 12px;font-size:12.5px;font-weight:500;line-height:1.4;color:var(--mute)}
+.grid .specs{margin:0 0 14px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.4}
+.grid .specs ul{list-style:none;padding:0;margin:0;color:var(--ink)}
+.grid .specs li{position:relative;padding-left:18px;margin-bottom:7px}
+.grid .specs li::before{content:'✓';position:absolute;left:0;color:var(--blue);font-weight:800}
+.grid select{min-height:40px;border-radius:12px;margin-bottom:10px}
+.grid .body .btn{margin-top:auto;min-height:44px;padding:11px;border-radius:12px;font-size:14px;color:#fff;background:linear-gradient(135deg,#1c48ad,#0a1535);box-shadow:0 8px 18px -10px #1649c9aa}
+@keyframes rise{from{opacity:0;translate:0 60px}}
+.hero{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+.hero .fc{animation:fin .8s calc(.6s + var(--k)*.12s) backwards,br 4.5s calc(1.8s + var(--k)*.55s) ease-in-out infinite}
+.grid article.wait{opacity:0}
+.grid article.in{animation:rise .65s var(--d) cubic-bezier(.2,.8,.2,1) backwards}
+.btn{transition:scale .15s}.btn:active{scale:.97}
+#cart[open]{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.hero,.hero .fc,.grid article.in,#cart[open]{animation:none}}
+@keyframes slide{from{opacity:0;translate:var(--from)}}
+main{overflow-x:clip}
+.grid article:nth-child(4n+1){--from:-60px 0}
+.grid article:nth-child(4n+2){--from:60px 0}
+.grid article:nth-child(4n+3){--from:0 -50px}
+.grid article:nth-child(4n){--from:0 60px}
+.grid article.in{animation-name:slide}
+.hero>div:first-of-type{--from:-50px 0;animation:slide .7s .25s cubic-bezier(.2,.8,.2,1) backwards}
+.hero>.fan{--from:50px 0;animation:slide .7s .4s cubic-bezier(.2,.8,.2,1) backwards}
+@media(prefers-reduced-motion:reduce){.hero>div,.grid article.in{animation:none!important}}
+footer{overflow-x:clip}
+.tw{opacity:0}
+.ti{animation:slide .7s var(--d) cubic-bezier(.2,.8,.2,1) backwards}
+</style><script>try{const t=localStorage.getItem('fz-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
 <header class="w"><span class="logo">Femzy Gadgets</span></header>
 
 <main class="w">
-<section class="hero"><div><h1>Phones and gadgets, delivered anywhere in Nigeria</h1>
+<section class="hero"><button type="button" id="mode"></button><div><h1>Phones and gadgets, delivered anywhere in Nigeria</h1>
 <p>Buy, sell, swap or fix. Start on WhatsApp.</p>
 <a class="btn" data-m="Hello Femzy Gadgets, my budget is ₦">Tell us your budget</a>
 <p class="trust"><span>RC 3599469</span><span>Mon to Sat, 8am to 7pm</span><a href="https://instagram.com/femzy_gadget" target="_blank" rel="noopener">Receipts on Instagram</a></p></div><div class="fan"><a class="fc v1" style="--k:0" data-m="Hello Femzy Gadgets, is the iPhone 7 32GB (used) still available?"><img alt=""><span>iPhone 7</span></a><a class="fc v2" style="--k:1" data-m="Hello Femzy Gadgets, is the iPhone 17 Pro Max still available?"><img alt=""><span>17 Pro Max</span></a><a class="fc v3" style="--k:2" data-m="Hello Femzy Gadgets, is the iPhone 17 256GB (open box) still available?"><img alt=""><span>17 Open box</span></a><a class="fc v4" style="--k:3" data-m="Hello Femzy Gadgets, is the iPhone 17 Pro 512GB still available?"><img alt=""><span>17 Pro 512GB</span></a></div></section>
@@ -103,7 +153,7 @@ select{width:100%;font:inherit;font-size:12px;padding:8px 4px;margin-bottom:8px;
 <dl><div><dt>WhatsApp</dt><dd><a data-m="Hello Femzy Gadgets, ">07015363928</a></dd></div><div><dt>Instagram</dt><dd><a href="https://instagram.com/femzy_gadget" target="_blank" rel="noopener">@femzy_gadget</a></dd></div><div><dt>Open</dt><dd>Mon to Sat, 8am to 7pm</dd></div><div><dt>Delivery</dt><dd>Nationwide</dd></div></dl>
 <p class="legal">Femzy Gadgets, RC 3599469</p></div></footer>
 <div class="bar"><button class="btn" id="open">Cart (0)</button></div>
-<dialog id="thanks" aria-label="Thank you"><h2>Thank you!</h2><p>To finish your order, press send in WhatsApp. We’ll confirm availability there.</p><p><a id="again" target="_blank" rel="noopener">Open WhatsApp again</a></p><button class="btn" id="done">I’ve sent it</button><button id="back">Back to shop</button></dialog>
+<dialog id="thanks" aria-label="Thank you"><h2>Thank you!</h2><p>Opening WhatsApp in <b id="secs">5</b> seconds. Press send there to finish your order.</p><p><a id="again" target="_blank" rel="noopener">Open WhatsApp now</a></p><button class="btn" id="done">I’ve sent it</button><button id="back">Back to shop</button></dialog>
 <dialog id="cart" aria-label="Your cart"><h2>Your cart</h2><div id="items"></div><p id="total"></p><div id="who"><input id="tel" type="tel" placeholder="Phone number" aria-label="Phone number" required><input id="loc" placeholder="Delivery location" aria-label="Delivery location" required><input id="mail" type="email" placeholder="Email" aria-label="Email" required></div><a class="btn" id="send">Send order on WhatsApp</a><button id="close">Keep shopping</button></dialog>
 <script>document.querySelectorAll('[data-m]').forEach(a=>{a.href='https://wa.me/2347015363928?text='+encodeURIComponent(a.dataset.m);a.target='_blank';a.rel='noopener'});let f='';const q=document.getElementById('q');
 function run(){let n=0;document.querySelectorAll('article').forEach(a=>{const ok=(!f||a.dataset.k===f)&&a.querySelector('h3').textContent.toLowerCase().includes(q.value.trim().toLowerCase());a.hidden=!ok;n+=ok});document.getElementById('none').hidden=n>0}
@@ -112,12 +162,15 @@ q.addEventListener('input',run);document.querySelectorAll('[data-f]').forEach(b=
 const $=i=>document.getElementById(i),N=v=>'₦'+v.toLocaleString('en-NG');
 function draw(){try{localStorage.setItem('fz',JSON.stringify(c))}catch(e){}
 $('open').textContent='Cart ('+c.length+')';$('items').textContent=c.length?'':'Your cart is empty.';
-c.forEach((x,i)=>{const r=document.createElement('div');r.className='row';const t=document.createElement('span');t.textContent=x.n+', '+N(x.p);const b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{c.splice(i,1);draw()};r.append(t,b);$('items').append(r)});
-const sum=c.reduce((a,x)=>a+x.p,0);$('total').textContent=c.length?'Total: '+N(sum):'';$('send').hidden=!c.length;
+c.forEach((x,i)=>{const r=document.createElement('div');r.className='row';const t=document.createElement('span');t.textContent=x.n;const q=document.createElement('small');q.textContent=N(x.p);t.append(q);const src=[...document.querySelectorAll('.add')].find(a=>a.dataset.n===x.n)?.closest('article')?.querySelector('.ph img')?.src;const pic=document.createElement(src?'img':'i');if(src){pic.src=src;pic.alt=''}const b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{c.splice(i,1);draw()};r.append(pic,t,b);$('items').append(r)});
+const sum=c.reduce((a,x)=>a+x.p,0);$('total').textContent='';if(c.length){const v=document.createElement('b');v.textContent=N(sum);$('total').append('Total',v)}$('send').hidden=!c.length;
 $('send').href='https://wa.me/2347015363928?text='+encodeURIComponent('Hello Femzy Gadgets, I want to order:\n'+c.map(x=>'- '+x.n+': '+N(x.p)).join('\n')+'\nTotal: '+N(sum)+'\nPhone: '+$('tel').value.trim()+'\nLocation: '+$('loc').value.trim()+($('mail').value.trim()?'\nEmail: '+$('mail').value.trim():'')+'\nAre these available?');$('send').target='_blank';$('who').hidden=!c.length}
 document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{c.push({n:b.dataset.n,p:+b.dataset.p});draw();b.textContent='Added';setTimeout(()=>b.textContent='Add to cart',900)});
-$('who').oninput=draw;$('send').onclick=e=>{const bad=['tel','loc','mail'].map($).find(i=>{i.value=i.value.trim();return !i.checkValidity()});if(bad){e.preventDefault();bad.reportValidity()}else{draw();$('again').href=$('send').href;setTimeout(()=>{$('cart').close();$('thanks').showModal()},300)}};$('done').onclick=()=>{c=[];draw();$('thanks').close()};$('back').onclick=()=>$('thanks').close();$('open').onclick=()=>$('cart').showModal();$('close').onclick=()=>$('cart').close();draw()})()</script>
+$('who').oninput=draw;$('send').onclick=e=>{const bad=['tel','loc','mail'].map($).find(i=>{i.value=i.value.trim();return !i.checkValidity()});if(bad){e.preventDefault();bad.reportValidity()}else{e.preventDefault();draw();const url=$('send').href;$('again').href=url;$('cart').close();$('thanks').showModal();clearInterval(timer);let n=5;$('secs').textContent=n;timer=setInterval(()=>{$('secs').textContent=--n;if(!n){clearInterval(timer);location.href=url}},1000)}};let timer;$('again').onclick=$('thanks').onclose=()=>clearInterval(timer);$('done').onclick=()=>{c=[];draw();$('thanks').close()};$('back').onclick=()=>$('thanks').close();$('open').onclick=()=>$('cart').showModal();$('close').onclick=()=>$('cart').close();draw()})()</script>
 <script>{const p=document.querySelectorAll("article .ph img");document.querySelectorAll(".fc img").forEach((m,i)=>{const s=p[[4,0,3,1][i]];if(s)m.src=s.src})}</script>
 <script>(()=>{const $=i=>document.getElementById(i),bs=document.querySelectorAll('[data-c]');bs.forEach(b=>b.onclick=()=>{const c=b.dataset.c,other=c!==''&&c!=='Phones';bs.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelector('[data-f=""]').click();$('conds').hidden=c!=='Phones';$('q').hidden=other;document.querySelector('.grid').hidden=other;if(other)$('none').hidden=true;const e=$('empty');e.hidden=!other;e.querySelector('span').textContent='No '+c.toLowerCase()+' listed yet.';e.querySelector('a').href='https://wa.me/2347015363928?text='+encodeURIComponent('Hello Femzy Gadgets, what '+c.toLowerCase()+' do you have?')})})()</script>
 <script>{const m=document.getElementById('pm');m.onchange=()=>{const o=m.selectedOptions[0],a=m.closest('article'),b=a.querySelector('.add');b.dataset.p=o.value;b.dataset.n='iPhone 17 Pro Max '+o.dataset.l;a.querySelector('.price').textContent='₦'+(+o.value).toLocaleString('en-NG')};m.onchange()}</script>
+<script>{const r=document.documentElement,b=document.getElementById('mode'),dark=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,paint=()=>{b.textContent=dark()?'☀ Light mode':'☾ Dark mode'};b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('fz-theme',r.dataset.theme)}catch(e){}paint()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);paint()}</script>
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let first=true;const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target;a.style.setProperty('--d',(first?.7:0)+n++*.09+'s');a.classList.remove('wait');a.classList.add('in');io.unobserve(a)});first=false});document.querySelectorAll('.grid article').forEach(a=>{a.classList.add('wait');io.observe(a)})}</script>
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target;a.style.setProperty('--d',n++*.12+'s');a.classList.replace('tw','ti');io.unobserve(a)})});const f=['-60px 0','60px 0','0 -40px','0 50px'];document.querySelectorAll('#services,.info>div,footer .logo,footer .tagline,footer dl>div,footer .legal').forEach((a,i)=>{a.style.setProperty('--from',f[i%4]);a.classList.add('tw');io.observe(a)})}</script>
 </body></html>
